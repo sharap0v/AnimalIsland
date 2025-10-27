@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane prefHeight="800" prefWidth="1200" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ssz.animalisland.AnimalIslandController">
+
+    <top>
+        <VBox spacing="10">
+           <children>
+               <HBox alignment="CENTER_LEFT" spacing="15">
+                  <children>
+                      <Label fx:id="simulationStatusLabel" style="-fx-text-fill: red; -fx-font-weight: bold;" text="Статус: Остановлено" />
+                  </children>
+               </HBox>
+   
+               <HBox alignment="CENTER_LEFT" spacing="10">
+      <children>
+                      <Button fx:id="startButton" onAction="#startSimulation" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Старт" />
+                      <Button fx:id="pauseButton" disable="true" onAction="#pauseSimulation" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="Пауза" />
+                      <Button fx:id="stopButton" onAction="#stopSimulation" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Стоп" />
+                      <Button fx:id="stepButton" onAction="#stepSimulation" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="Шаг" />
+      
+                      <Separator orientation="VERTICAL" />
+      
+                      <Label text="Скорость:" />
+                      <Slider fx:id="speedSlider" blockIncrement="0.1" majorTickUnit="1.0" max="5.0" min="0.1" prefWidth="150" showTickLabels="true" showTickMarks="true" value="1.0" />
+      
+                      <Separator orientation="VERTICAL" />
+      
+                      <Label text="Размер острова:" />
+                      <TextField fx:id="widthField" prefWidth="60" text="30" />
+                      <Label text="x" />
+                      <TextField fx:id="heightField" prefWidth="60" text="30" />
+                      <Button fx:id="initButton" onAction="#initializeIsland" text="Инициализировать" />
+      </children>
+               </HBox>
+           </children>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.7">
+           <items>
+   
+                   <VBox spacing="10">
+      <children>
+                          <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Карта острова" />
+                          <ScrollPane fx:id="mapScrollPane" fitToHeight="true" fitToWidth="true">
+                             <content>
+                                 <GridPane fx:id="islandGrid" gridLinesVisible="true" />
+                             </content>
+                          </ScrollPane>
+      </children>
+                   </VBox>
+   
+   
+   
+                   <VBox spacing="15" style="-fx-padding: 10;">
+      <children>
+                          <VBox spacing="5">
+                             <children>
+                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Статистика" />
+                                 <Label fx:id="totalEssencesLabel" text="Всего сущностей: 0" />
+                                 <Label fx:id="currentTickLabel" text="День: 0" />
+                                 <ProgressBar fx:id="simulationProgress" prefWidth="200" progress="0" />
+                             </children>
+                          </VBox>
+      
+                          <Separator />
+      
+                          <VBox spacing="5">
+         <children>
+                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Детали сущности" />
+                                 <Label fx:id="selectedEssenceLabel" text="Выберите сущность на карте" />
+                                 <TextArea fx:id="essenceDetails" editable="false" prefRowCount="8" prefWidth="250" wrapText="true" />
+         </children>
+                          </VBox>
+      
+                          <Separator />
+      
+                          <VBox spacing="5" />
+      </children>
+                   </VBox>
+           </items>
+
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox>
+           <children>
+               <Label style="-fx-font-weight: bold;" text="Лог симуляции:" />
+               <TextArea fx:id="logArea" editable="false" prefRowCount="3" prefWidth="1000" style="-fx-control-inner-background: #ffffe0;" />
+           </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>
